@@ -68,6 +68,7 @@
     max-width: 100%;
     max-height: none;
     filter: grayscale(.86) brightness(1.08) contrast(.95);
+    transition: filter .45s ease-in-out;
     transform: none;
     translate: none !important;
     scale: none !important;
@@ -79,7 +80,13 @@
   }
 
   .portfolio-hero .hero-portrait-frame:has(.hero-portrait-toggle[aria-pressed="true"]) .hero-portrait-image {
-    filter: none;
+    filter: grayscale(0) brightness(1) contrast(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio-hero .hero-portrait-image {
+      transition: none;
+    }
   }
 
   .portfolio-hero .hero-touch-socials {
