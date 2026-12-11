@@ -73,6 +73,15 @@
     scale: none !important;
   }
 
+  .portfolio-hero .hero-portrait-toggle {
+    display: block;
+    cursor: pointer;
+  }
+
+  .portfolio-hero .hero-portrait-frame:has(.hero-portrait-toggle[aria-pressed="true"]) .hero-portrait-image {
+    filter: none;
+  }
+
   .portfolio-hero .hero-touch-socials {
     display: flex;
     margin-top: 2rem;

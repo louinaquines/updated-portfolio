@@ -48,6 +48,7 @@ const socialLinks = [
 
 export default function Hero() {
   const [currentSection, setCurrentSection] = useState("");
+  const [portraitInColor, setPortraitInColor] = useState(false);
   const [activeTab, setActiveTab] = useState<(typeof heroTabs)[number]["id"]>("profile");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [preview, setPreview] = useState<(typeof selectedWork)[number] | null>(null);
@@ -239,6 +240,13 @@ export default function Hero() {
                   className="hero-portrait-image h-auto w-auto max-h-full max-w-full select-none object-contain object-bottom drop-shadow-xl grayscale-[0.86] brightness-[1.08] contrast-[0.95] transition-[filter,transform] duration-500 ease-out hover:grayscale-0 hover:brightness-100 hover:contrast-100 motion-reduce:transition-none xl:-translate-x-[15px] xl:translate-y-10 xl:scale-[1.12] xl:origin-bottom min-[1440px]:h-[591px] min-[1440px]:max-h-none min-[1440px]:max-w-none min-[1440px]:!translate-x-[63px] min-[1440px]:!translate-y-[calc(147px_-_24vh)] min-[1440px]:!scale-x-100 min-[1440px]:!scale-y-100 min-[1440px]:!origin-bottom"
                 />
               </picture>
+              <button
+                type="button"
+                className="hero-portrait-toggle absolute inset-0 hidden"
+                aria-label="Show portrait in color"
+                aria-pressed={portraitInColor}
+                onClick={() => setPortraitInColor(color => !color)}
+              />
             </div>
           </div>
 
