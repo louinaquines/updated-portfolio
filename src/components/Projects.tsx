@@ -5,6 +5,7 @@ import DriftWall, { type DriftWallItem } from "@/components/DriftWall";
 import DepthCarousel from "@/components/DepthCarousel";
 import ProjectPreview from "@/components/ProjectPreview";
 import SplitText from "@/components/SplitText";
+import { nihongojinProject, soleArchiveProject, syncProject } from "@/components/featuredProjects";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -12,15 +13,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 const projects: DriftWallItem[] = [
   { title: "Cany", image: "/images/project1.png", href: "https://cany-web.vercel.app/" },
-  { title: "Sync — Work + Study Hub", image: "/images/sync-studyhub.png", href: "https://sync-studyhub.vercel.app/#hero" },
-  { title: "Sole Archive", image: "/images/project5.png", href: "https://solearchive-web.vercel.app/" },
+  syncProject,
+  soleArchiveProject,
   { title: "Cookies N' Dream", image: "/images/project4.png", href: "https://cookiesndream.vercel.app/" },
   { title: "Pagkainang-Sambayanan", image: "/images/project2.png", href: "https://pagkainang-sambayanan.onrender.com/" },
   { title: "Readerly", image: "/images/project3.png", href: "https://readerly-app.onrender.com/" },
   { title: "rally.", image: "/images/project6.png", href: "https://pickleballrent.vercel.app/" },
   { title: "Shanel Crafts", image: "/images/project7.png", href: "https://shanelcrafts.vercel.app/" },
   { title: "Amadah Pastries", image: "/images/project8.png", href: "https://amadahpastries.vercel.app/" },
-  { title: "Nihongojin", image: "/images/project9.png", href: "https://nihongojin.vercel.app/" },
+  nihongojinProject,
   { title: "Orchard", image: "/images/project10.png", href: "https://orchardweb.vercel.app/" },
 ];
 

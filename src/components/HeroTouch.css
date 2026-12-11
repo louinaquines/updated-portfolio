@@ -1,0 +1,139 @@
+@media not all and (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .portfolio-hero {
+    --hero-touch-gutter: clamp(1.25rem, 5vw, 3rem);
+    min-height: auto;
+  }
+
+  .portfolio-hero .hero-touch-header {
+    display: block;
+  }
+
+  .portfolio-hero .hero-header {
+    display: none;
+  }
+
+  .portfolio-hero .hero-split {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    align-content: start;
+    padding: 1.25rem var(--hero-touch-gutter) 0;
+  }
+
+  .portfolio-hero :is(.hero-copy, .hero-portrait-column) {
+    display: contents;
+  }
+
+  .portfolio-hero :is(.hero-role, .hero-intro, .hero-subtitle-rule, .hero-contact-links, .hero-original-socials, .hero-year, .hero-heading .hero-standard-copy) {
+    display: none;
+  }
+
+  .portfolio-hero .hero-heading {
+    grid-column: 1 / -1;
+    margin: 0;
+    text-align: center;
+  }
+
+  .portfolio-hero .hero-heading h1 {
+    --hero-name-shine: #484848;
+    margin: 0 0 .75rem;
+    font-size: clamp(2rem, 12vw, 6.75rem);
+    font-weight: 800;
+    letter-spacing: -.055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .portfolio-hero .hero-heading > p:last-child {
+    justify-content: center;
+  }
+
+  .portfolio-hero .hero-heading .hero-editorial-copy {
+    display: inline;
+  }
+
+  .portfolio-hero .hero-portrait-frame {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(calc(100% + var(--hero-touch-gutter) * 2), 32rem);
+    height: auto;
+    max-height: none;
+    margin-top: clamp(-2.25rem, -7vw, -1rem);
+  }
+
+  .portfolio-hero .hero-portrait-image {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    filter: grayscale(.86) brightness(1.08) contrast(.95);
+    transform: none;
+    translate: none !important;
+    scale: none !important;
+  }
+
+  .portfolio-hero .hero-touch-socials {
+    display: flex;
+    margin-top: 2rem;
+    row-gap: 1.75rem;
+  }
+
+  .portfolio-hero .hero-touch-socials .hero-availability {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    color: #27272a;
+    font-size: .6875rem;
+    font-weight: 650;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .portfolio-hero .hero-selected-work {
+    display: grid;
+    min-width: 0;
+    justify-self: center;
+    width: min(100%, 32rem);
+    margin-top: 1.25rem;
+  }
+
+  .portfolio-hero :is(#hero-panel-profile, #hero-panel-work)[inert] {
+    display: none;
+  }
+
+  .portfolio-hero .hero-profile-actions {
+    margin-top: 0;
+  }
+
+  .portfolio-hero .hero-footer {
+    padding-block: 1rem;
+    padding-inline: var(--hero-touch-gutter);
+  }
+
+  .portfolio-hero .hero-footer-stats {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid rgb(0 0 0 / 16%);
+    padding-top: .875rem;
+    font-size: .625rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+
+  .portfolio-hero .hero-footer-stats span:last-child {
+    text-align: right;
+  }
+
+  @media (width < 40rem) {
+    .portfolio-hero .hero-portrait-frame {
+      width: min(108vw, 32rem);
+      margin-top: clamp(-2.25rem, -8vw, -1rem);
+    }
+  }
+
+}

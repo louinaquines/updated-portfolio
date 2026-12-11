@@ -2,6 +2,7 @@
 
 import React, { useCallback, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { gsap } from "gsap";
 import "./StaggeredMenu.css";
 
@@ -33,14 +34,10 @@ export default function StaggeredMenu({
   const panelRef = useRef(null);
   const preLayersRef = useRef(null);
   const preLayerElsRef = useRef([]);
-  const iconRef = useRef(null);
-  const plusHRef = useRef(null);
-  const plusVRef = useRef(null);
   const textInnerRef = useRef(null);
   const toggleBtnRef = useRef(null);
   const openTlRef = useRef(null);
   const closeTweenRef = useRef(null);
-  const spinTweenRef = useRef(null);
   const textCycleAnimRef = useRef(null);
   const colorTweenRef = useRef(null);
   const [textLines, setTextLines] = useState(["Menu", "Close"]);
@@ -49,15 +46,12 @@ export default function StaggeredMenu({
     const ctx = gsap.context(() => {
       const panel = panelRef.current;
       const preContainer = preLayersRef.current;
-      if (!panel || !iconRef.current || !plusHRef.current || !plusVRef.current || !textInnerRef.current) return;
+      if (!panel || !textInnerRef.current) return;
 
       const preLayers = preContainer ? Array.from(preContainer.querySelectorAll(".sm-prelayer")) : [];
       preLayerElsRef.current = preLayers;
       const offscreen = position === "left" ? -100 : 100;
       gsap.set([panel, ...preLayers], { xPercent: offscreen, opacity: 1 });
-      gsap.set(plusHRef.current, { transformOrigin: "50% 50%", rotate: 0 });
-      gsap.set(plusVRef.current, { transformOrigin: "50% 50%", rotate: 90 });
-      gsap.set(iconRef.current, { rotate: 0, transformOrigin: "50% 50%" });
       gsap.set(textInnerRef.current, { yPercent: 0 });
       gsap.set(toggleBtnRef.current, { color: menuButtonColor });
     });
@@ -134,8 +128,6 @@ export default function StaggeredMenu({
     } else {
       playClose();
     }
-    spinTweenRef.current?.kill();
-    spinTweenRef.current = gsap.to(iconRef.current, { rotate: nextOpen ? 225 : 0, duration: nextOpen ? 0.8 : 0.35, ease: "power4.out" });
     colorTweenRef.current?.kill();
     if (changeMenuColorOnOpen) {
       colorTweenRef.current = gsap.to(toggleBtnRef.current, { color: nextOpen ? openMenuButtonColor : menuButtonColor, duration: 0.3, ease: "power2.out" });
@@ -150,10 +142,20 @@ export default function StaggeredMenu({
     openRef.current = false;
     setOpen(false);
     playClose();
-    gsap.to(iconRef.current, { rotate: 0, duration: 0.35, ease: "power3.inOut" });
     gsap.to(toggleBtnRef.current, { color: menuButtonColor, duration: 0.3, ease: "power2.out" });
     animateText(false);
   }, [animateText, menuButtonColor, playClose]);
+
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const handleEscape = (event) => {
+      if (event.key !== "Escape") return;
+      closeMenu();
+      toggleBtnRef.current?.focus();
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [closeMenu, open]);
 
   React.useEffect(() => {
     if (!closeOnClickAway || !open) return undefined;
@@ -167,7 +169,6 @@ export default function StaggeredMenu({
   React.useEffect(() => () => {
     openTlRef.current?.kill();
     closeTweenRef.current?.kill();
-    spinTweenRef.current?.kill();
     textCycleAnimRef.current?.kill();
     colorTweenRef.current?.kill();
   }, []);
@@ -178,16 +179,16 @@ export default function StaggeredMenu({
         {colors.slice(0, 3).map((color, index) => <div key={index} className="sm-prelayer" style={{ background: color }} />)}
       </div>
       <header className="staggered-menu-header" aria-label="Mobile navigation header">
-        <div className="sm-logo" aria-label="Logo">
+        <Link className="sm-logo" href="/" aria-label="Loui Naquines home">
           <Image src={logoUrl} alt="LJ logo" width={70} height={38} className="sm-logo-img" />
-        </div>
+        </Link>
         <button ref={toggleBtnRef} className="sm-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="staggered-menu-panel" onClick={toggleMenu} type="button">
           <span className="sm-toggle-textWrap" aria-hidden="true"><span ref={textInnerRef} className="sm-toggle-textInner">{textLines.map((line, index) => <span className="sm-toggle-line" key={`${line}-${index}`}>{line}</span>)}</span></span>
-          <span ref={iconRef} className="sm-icon" aria-hidden="true"><span ref={plusHRef} className="sm-icon-line" /><span ref={plusVRef} className="sm-icon-line sm-icon-line-v" /></span>
+          <span className="sm-icon" aria-hidden="true"><span className="sm-icon-line" /><span className="sm-icon-line" /></span>
         </button>
       </header>
 
-      <aside id="staggered-menu-panel" ref={panelRef} className="staggered-menu-panel" aria-hidden={!open}>
+      <aside id="staggered-menu-panel" ref={panelRef} className="staggered-menu-panel" aria-label="Main navigation" inert={!open}>
         <div className="sm-panel-inner">
           <ul className="sm-panel-list" role="list" data-numbering={displayItemNumbering || undefined}>
             {items.map((item, index) => (

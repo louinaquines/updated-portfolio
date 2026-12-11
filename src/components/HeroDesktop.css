@@ -1,0 +1,341 @@
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .portfolio-hero {
+    --hero-gutter: clamp(2rem, 4vw, 5rem);
+    --hero-panel-clearance: clamp(4.5rem, 9svh, 6rem);
+    --hero-portrait-gap: .5rem;
+    --hero-portrait-height: min(65.5svh, 41rem);
+    --hero-portrait-width: min(118%, calc(100% + 4vw));
+  }
+
+  .hero-header nav {
+    display: grid;
+    grid-template-columns: 1fr repeat(3, auto) 1fr;
+    max-width: none;
+    padding-inline: var(--hero-gutter);
+    gap: 2rem;
+  }
+
+  .hero-header nav::before {
+    content: "";
+  }
+
+  .hero-header .hero-home {
+    left: var(--hero-gutter);
+    z-index: 1;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: hidden;
+  }
+
+  .hero-header .hero-home img {
+    /* Align the ink within the transparent logo canvas. */
+    flex: none;
+    width: 4.25rem;
+    height: auto;
+    max-width: none;
+    margin-top: .625rem;
+  }
+
+  .hero-header nav a[href^="#"]:is(:hover, :focus-visible, [aria-current]) {
+    color: #111;
+    text-decoration: underline;
+    text-underline-offset: .4em;
+  }
+
+  .hero-header nav a:last-child {
+    justify-self: end;
+    text-transform: none;
+    letter-spacing: .015em;
+  }
+
+  .portfolio-hero .hero-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: clamp(1rem, 2vw, 2.5rem);
+    max-width: none;
+    padding-inline: var(--hero-gutter);
+    padding-top: clamp(1.5rem, 4svh, 3rem);
+  }
+
+  .portfolio-hero .hero-copy {
+    display: contents;
+  }
+
+  .portfolio-hero .hero-heading {
+    grid-area: 1 / 1 / 2 / -1;
+    position: relative;
+    z-index: 20;
+    margin-bottom: 0;
+    text-align: center;
+  }
+
+  .portfolio-hero .hero-heading h1 {
+    --hero-name-shine: #484848;
+    margin-bottom: .75rem;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    font-size: clamp(4.5rem, 7.6vw, 8.25rem);
+    font-weight: 800;
+    letter-spacing: -.055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .portfolio-hero .hero-heading > p:last-child {
+    justify-content: center;
+  }
+
+  .portfolio-hero .hero-role,
+  .portfolio-hero .hero-subtitle-rule {
+    display: none;
+  }
+
+  .portfolio-hero .hero-intro {
+    display: none;
+  }
+
+  .portfolio-hero .hero-standard-copy {
+    display: none;
+  }
+
+  .portfolio-hero .hero-editorial-copy {
+    display: inline;
+  }
+
+  .portfolio-hero .hero-portrait-column {
+    grid-area: 2 / 2 / 4 / 3;
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .portfolio-hero .hero-portrait-frame {
+    position: absolute;
+    inset: auto 0 0;
+    height: min(var(--hero-portrait-height), calc(100% - var(--hero-portrait-gap)));
+  }
+
+  .portfolio-hero .hero-portrait-frame > div {
+    justify-content: center;
+  }
+
+  .portfolio-hero .hero-portrait-image {
+    width: auto;
+    height: auto;
+    max-height: 100%;
+    max-width: var(--hero-portrait-width);
+    flex: none;
+    filter: grayscale(.86) brightness(1.08) contrast(.95);
+    /* The cutout has transparent space above the hair. */
+    transform: scale(1.11);
+    transform-origin: center bottom;
+  }
+
+  .portfolio-hero .hero-portrait-image:hover {
+    filter: none;
+  }
+
+  .portfolio-hero .hero-original-socials,
+  .portfolio-hero .hero-year {
+    display: none;
+  }
+
+  .portfolio-hero .hero-side-panel {
+    display: grid;
+    align-self: end;
+    margin-bottom: var(--hero-panel-clearance);
+    position: relative;
+    z-index: 20;
+  }
+
+  .portfolio-hero .hero-selected-work {
+    grid-area: 3 / 1;
+    width: min(100%, 20rem);
+    margin-bottom: 4.25rem;
+  }
+
+  .portfolio-hero .hero-contact-links {
+    grid-area: 3 / 3;
+    justify-self: end;
+    width: min(100%, 13rem);
+  }
+}
+
+@media all {
+  .portfolio-hero .hero-contact-links :is(h2, .hero-availability) {
+    margin-bottom: .75rem;
+    color: #52525b;
+    font-size: .6875rem;
+    font-weight: 650;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .portfolio-hero .hero-contact-links .hero-availability {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 1rem;
+    color: #27272a;
+  }
+
+  .portfolio-hero .hero-availability::before {
+    content: "";
+    width: .375rem;
+    height: .375rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .portfolio-hero .hero-link-list :is(a, button) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    min-height: 2.75rem;
+    border-top: 1px solid rgb(0 0 0 / 16%);
+    text-align: left;
+    font-size: clamp(.8125rem, 1vw, 1rem);
+    font-weight: 550;
+    cursor: pointer;
+  }
+
+  .portfolio-hero .hero-link-list :is(a, button) span:last-child {
+    color: #52525b;
+  }
+
+  .portfolio-hero .hero-link-list :is(a, button):is(:hover, :focus-visible) span:first-child {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+
+  .portfolio-hero .hero-tabs {
+    display: flex;
+    gap: 1.125rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgb(0 0 0 / 16%);
+  }
+
+  .portfolio-hero .hero-tabs button {
+    min-height: 2.75rem;
+    border-bottom: 2px solid transparent;
+    color: #52525b;
+    font-size: .8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .portfolio-hero .hero-tabs [aria-selected="true"] {
+    border-color: currentColor;
+    color: #111;
+  }
+
+  .portfolio-hero .hero-tab-panels {
+    display: grid;
+  }
+
+  .portfolio-hero .hero-tab-panels > div {
+    grid-area: 1 / 1;
+  }
+
+  .portfolio-hero .hero-tab-panels > [inert] {
+    visibility: hidden;
+  }
+
+  .portfolio-hero #hero-panel-work {
+    display: grid;
+    align-content: start;
+  }
+
+  .portfolio-hero #hero-panel-work > :first-child {
+    border-top: 0;
+  }
+
+  .portfolio-hero .hero-profile-panel {
+    display: flex;
+    flex-direction: column;
+    row-gap: .75rem;
+  }
+
+  .portfolio-hero .hero-profile-panel h2 {
+    font-size: clamp(1.25rem, 1.7vw, 1.75rem);
+    font-weight: 750;
+    letter-spacing: -.035em;
+  }
+
+  .portfolio-hero .hero-profile-panel p {
+    color: #52525b;
+    font-size: .875rem;
+    line-height: 1.5;
+  }
+
+  .portfolio-hero .hero-profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: auto;
+  }
+
+  .portfolio-hero .hero-profile-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    min-height: 2.75rem;
+    padding-inline: .75rem;
+    border: 1px solid #111;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 650;
+  }
+
+  .portfolio-hero .hero-profile-actions a:first-child,
+  .portfolio-hero .hero-profile-actions a:last-child:hover {
+    background: #111;
+    color: #fff;
+  }
+
+  .portfolio-hero .hero-profile-actions a:first-child:hover {
+    background: #363636;
+  }
+
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .portfolio-hero .hero-footer {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 0 var(--hero-gutter) 1.5rem;
+    z-index: 0;
+  }
+
+  .portfolio-hero .hero-footer-stats {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    border-top: 1px solid rgb(0 0 0 / 16%);
+    padding-top: .875rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+}
+
+@media (min-width: 85rem) and (hover: hover) and (pointer: fine) {
+  .portfolio-hero {
+    --hero-portrait-height: min(70.5svh, 44rem);
+    --hero-portrait-width: 126%;
+  }
+
+  .portfolio-hero .hero-split {
+    padding-top: calc(clamp(1.5rem, 4svh, 3rem) + clamp(0rem, 100svh - 61rem, 6.5rem));
+  }
+}
+
+/* Override the previous desktop offsets, including the important utilities. */
+@layer base {
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .hero-portrait-image {
+      translate: none !important;
+      scale: none !important;
+    }
+  }
+}

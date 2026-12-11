@@ -20,7 +20,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.75rem 1.5rem;
+  min-height: 88px;
+  padding: 0 var(--hero-touch-gutter, 1.5rem);
   pointer-events: none;
   z-index: auto;
 }
@@ -28,13 +29,16 @@
 .staggered-menu-header > * { pointer-events: auto; }
 .sm-logo { position: relative; z-index: 0; display: flex; align-items: center; user-select: none; }
 .sm-logo-img { display: block; width: 70px; height: 38px; object-fit: contain; }
-.sm-toggle { position: relative; z-index: 30; display: inline-flex; align-items: center; gap: 0.35rem; border: 0; background: transparent; color: #111; cursor: pointer; font-size: 0.75rem; font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: 0.12em; }
+.sm-toggle { position: relative; z-index: 30; display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: #111; cursor: pointer; font-size: 0.75rem; font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: 0.12em; }
 .sm-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 4px; }
 .sm-toggle-textWrap { position: relative; display: inline-block; height: 1em; overflow: hidden; white-space: nowrap; }
 .sm-toggle-textInner { display: flex; flex-direction: column; line-height: 1; }
 .sm-toggle-line { display: block; height: 1em; line-height: 1; }
-.sm-icon { position: relative; display: inline-flex; width: 14px; height: 14px; align-items: center; justify-content: center; }
-.sm-icon-line { position: absolute; left: 50%; top: 50%; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
+.sm-icon { position: relative; display: inline-block; width: 1.375rem; height: .875rem; }
+.sm-icon-line { position: absolute; right: 0; top: calc(50% - .25rem); width: 100%; height: 1px; background: currentColor; transition: top .2s ease, width .2s ease, transform .2s ease; }
+.sm-icon-line + .sm-icon-line { top: calc(50% + .25rem); width: 70%; }
+.sm-toggle[aria-expanded="true"] .sm-icon-line { top: 50%; width: 100%; transform: rotate(45deg); }
+.sm-toggle[aria-expanded="true"] .sm-icon-line + .sm-icon-line { transform: rotate(-45deg); }
 .sm-prelayers { position: absolute; inset: 0 0 0 auto; width: min(88vw, 420px); pointer-events: none; z-index: 5; opacity: 0; }
 .sm-prelayer { position: absolute; inset: 0; transform: translateX(0); opacity: 0; }
 .staggered-menu-panel { position: absolute; inset: 0 0 0 auto; width: min(88vw, 420px); display: flex; flex-direction: column; padding: 7.5rem 2rem 2rem; overflow-y: auto; background: #151515; opacity: 0; pointer-events: auto; z-index: 10; }
@@ -48,8 +52,10 @@
 .staggered-menu-wrapper[data-open] .sm-toggle { color: #f4f1eb; }
 [data-position="left"] .sm-prelayers, [data-position="left"] .staggered-menu-panel { right: auto; left: 0; }
 .sm-panel-inner { display: flex; flex: 1; flex-direction: column; gap: 1.25rem; }
-.sm-panel-list { display: flex; flex-direction: column; gap: 0.8rem; list-style: none; margin: 0; padding: 0; }
-.sm-panel-itemWrap { position: relative; overflow: hidden; line-height: 1; }
+.sm-panel-list { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+.sm-panel-itemWrap { position: relative; overflow: hidden; line-height: 1; border-bottom: 1px solid rgb(244 241 235 / 20%); }
+.sm-panel-itemWrap .sm-panel-item { display: flex; align-items: center; min-height: 3.5rem; padding: .75rem 0; }
+.sm-panel-itemLabel { display: block; }
 .sm-panel-item { position: relative; display: inline-block; padding-right: 1.4em; color: #f4f1eb; font-size: clamp(2.3rem, 10vw, 3.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.06em; text-decoration: none; text-transform: uppercase; transition: color 0.25s ease; }
 .sm-panel-item:hover, .sm-panel-item:focus-visible { color: #bdbdbd; }
 .sm-panel-list[data-numbering] { counter-reset: smItem; }
@@ -60,6 +66,6 @@
 .sm-socials-link { color: #f4f1eb; font-size: 1rem; font-weight: 600; text-decoration: none; transition: color 0.25s ease, opacity 0.25s ease; }
 .sm-socials-link:hover, .sm-socials-link:focus-visible { color: #bdbdbd; }
 
-@media (min-width: 1025px) {
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
   .staggered-menu-wrapper { display: none; }
 }

@@ -1,0 +1,33 @@
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-hero :is(
+    .hero-header nav,
+    .hero-home,
+    .hero-touch-header .sm-logo,
+    .hero-touch-header .sm-toggle,
+    .hero-heading h1,
+    .hero-heading > p:last-child,
+    .hero-portrait-frame,
+    .hero-touch-socials,
+    .hero-side-panel,
+    .hero-footer
+  ) {
+    animation: hero-fade-up .65s cubic-bezier(.22, 1, .36, 1) var(--hero-entrance-delay, 0s) backwards;
+  }
+
+  .portfolio-hero .hero-heading h1 { --hero-entrance-delay: .08s; }
+  .portfolio-hero .hero-heading > p:last-child { --hero-entrance-delay: .14s; }
+  .portfolio-hero .hero-portrait-frame { --hero-entrance-delay: .2s; }
+  .portfolio-hero .hero-touch-socials { --hero-entrance-delay: .26s; }
+  .portfolio-hero .hero-side-panel { --hero-entrance-delay: .32s; }
+  .portfolio-hero .hero-footer { --hero-entrance-delay: .38s; }
+
+  .portfolio-hero :is(.hero-touch-socials, .hero-side-panel):focus-within,
+  .portfolio-hero :is(.hero-header, .hero-touch-header):focus-within :is(nav, .hero-home, .sm-logo, .sm-toggle) {
+    animation: none;
+  }
+}
+
+@keyframes hero-fade-up {
+  from { opacity: 0; translate: 0 1rem; }
+  to { opacity: 1; translate: 0 0; }
+}
