@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import ProfileCard from "@/components/ProfileCard";
 import SplitText from "@/components/SplitText";
+import AboutTechStack from "@/components/AboutTechStack";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -80,7 +81,7 @@ export default function About() {
           <span><strong className="text-white">02</strong> / About</span>
         </div>
 
-        <div className="grid gap-12 py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] lg:gap-24 lg:py-24">
+        <div className="grid gap-8 pt-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] lg:gap-24 lg:py-24">
           {/* SplitText heading — left untouched, has its own animation */}
           <SplitText
             tag="h2"
@@ -88,23 +89,25 @@ export default function About() {
             className="max-w-5xl font-serif text-[clamp(3.5rem,8vw,8.5rem)] leading-[0.86] tracking-[-0.055em]"
             textAlign="left"
           />
-          <div ref={bioRef} className="max-w-xl self-end text-lg leading-8 text-white/70 sm:text-xl sm:leading-9" style={{ opacity: 0 }}>
+          <div ref={bioRef} className="w-full min-w-0 max-w-xl self-start text-lg leading-8 text-white/70 sm:text-xl sm:leading-9 lg:w-auto" style={{ opacity: 0 }}>
             <div className="grid">
-              {/* Keep the original bio's responsive height so the contact link and neighboring content stay in place. */}
-              <div aria-hidden="true" className="invisible col-start-1 row-start-1 select-none">
+              {/* Preserve the original bio and contact link height on desktop. */}
+              <div aria-hidden="true" className="invisible hidden col-start-1 row-start-1 select-none lg:block">
                 <p>I&apos;m Loui Naquines, a full-stack developer who builds dependable digital experiences from the first concept through production. I create responsive websites, business platforms, and mobile applications that are designed to feel clear, fast, and useful on every screen.</p>
                 <p className="mt-7">I connect frontend interfaces with backend services, APIs, databases, authentication, third-party integrations, and deployment into one practical workflow. Whether I&apos;m shaping a web product, delivering a mobile app, or improving an existing system, I focus on maintainable code, reliable performance, and software that can grow with the people using it.</p>
+                <span className="mt-8 inline-flex border-b pb-2 text-xs">&nbsp;</span>
               </div>
-              <div className="col-start-1 row-start-1 self-end">
+              <div className="relative col-start-1 row-start-1 min-w-0 self-start max-lg:pb-6">
                 <p>I’m Loui Naquines, a full-stack developer who builds websites, business platforms, and mobile apps from concept to production. I design responsive interfaces that feel clear and fast on any screen.</p>
                 <p className="mt-7">I connect those interfaces to the APIs, databases, and services that keep them running. I focus on reliable performance and maintainable code so the software can grow with the people who use it.</p>
+                <Link href="#contact" className="mt-4 inline-flex items-center gap-4 border-b border-white/50 pb-2 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:border-white lg:mt-6">Let&apos;s work together <span aria-hidden="true">↗</span></Link>
+                <AboutTechStack />
               </div>
             </div>
-            <Link href="#contact" className="mt-8 inline-flex items-center gap-4 border-b border-white/50 pb-2 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:border-white">Let&apos;s work together <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
 
-        <div className="grid gap-12 border-t border-white/20 pt-12 lg:grid-cols-[minmax(300px,0.75fr)_minmax(0,1.25fr)] lg:gap-24">
+        <div className="grid gap-12 border-t border-white/20 pt-6 lg:grid-cols-[minmax(300px,0.75fr)_minmax(0,1.25fr)] lg:gap-24 lg:pt-12">
           <div ref={profileRef} style={{ opacity: 0 }}>
             <ProfileCard
               avatarUrl="/images/original-portfolio-photo-enhanced.png"

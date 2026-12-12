@@ -5,14 +5,20 @@ import DriftWall, { type DriftWallItem } from "@/components/DriftWall";
 import DepthCarousel from "@/components/DepthCarousel";
 import ProjectPreview from "@/components/ProjectPreview";
 import SplitText from "@/components/SplitText";
-import { nihongojinProject, soleArchiveProject, syncProject } from "@/components/featuredProjects";
+import { nihongojinProject, pathwayProject, soleArchiveProject, syncProject } from "@/components/featuredProjects";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const canyProject = {
+  title: "Cany",
+  image: "/images/project1.png",
+  href: "https://cany-web.vercel.app/",
+};
+
 const projects: DriftWallItem[] = [
-  { title: "Cany", image: "/images/project1.png", href: "https://cany-web.vercel.app/" },
+  canyProject,
   syncProject,
   soleArchiveProject,
   { title: "Cookies N' Dream", image: "/images/project4.png", href: "https://cookiesndream.vercel.app/" },
@@ -23,6 +29,13 @@ const projects: DriftWallItem[] = [
   { title: "Amadah Pastries", image: "/images/project8.png", href: "https://amadahpastries.vercel.app/" },
   nihongojinProject,
   { title: "Orchard", image: "/images/project10.png", href: "https://orchardweb.vercel.app/" },
+  pathwayProject,
+];
+
+const horizontalProjects = [
+  pathwayProject,
+  ...projects.filter((project) => project !== pathwayProject && project !== canyProject),
+  canyProject,
 ];
 
 export default function Projects() {
@@ -94,7 +107,7 @@ export default function Projects() {
             {viewMode === "wall" ? (
               <DriftWall items={projects} onSelect={setPreview} columns={5} tileWidth={240} tileHeight={156} gap={18} radius={2} tilt={12} turn={-10} perspective={1200} depth={100} speed={14} direction="up" variance={0.35} parallax={0.45} lift={48} fade={0.48} dim={0.96} grayscale overlayColor="#0b0b0b" />
             ) : (
-              <DepthCarousel items={projects} onSelect={setPreview} />
+              <DepthCarousel items={horizontalProjects} onSelect={setPreview} />
             )}
           </div>
         </div>

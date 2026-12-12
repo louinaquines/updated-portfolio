@@ -1,3 +1,9 @@
+export const pathwayProject = {
+  title: "PATHWAY — OJT Management System",
+  image: "/images/pathway.png",
+  href: "https://pathwayweb.vercel.app/",
+};
+
 export const syncProject = {
   title: "Sync — Work + Study Hub",
   image: "/images/sync-studyhub.png",

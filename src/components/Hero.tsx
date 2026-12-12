@@ -6,7 +6,7 @@ import Link from "next/link";
 import StaggeredMenu from "@/components/StaggeredMenu";
 import ShinyText from "@/components/ShinyText";
 import ProjectPreview from "@/components/ProjectPreview";
-import { nihongojinProject, soleArchiveProject, syncProject } from "@/components/featuredProjects";
+import { nihongojinProject, pathwayProject, syncProject } from "@/components/featuredProjects";
 import "./HeroEntrance.css";
 import "./HeroDesktop.css";
 import "./HeroTouch.css";
@@ -35,7 +35,7 @@ const { props: portrait } = getImageProps({
   fetchPriority: "high",
 });
 
-const selectedWork = [syncProject, soleArchiveProject, nihongojinProject];
+const selectedWork = [pathwayProject, syncProject, nihongojinProject];
 const heroTabs = [
   { id: "profile", label: "Profile" },
   { id: "work", label: "Selected work" },
