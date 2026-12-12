@@ -89,8 +89,17 @@ export default function About() {
             textAlign="left"
           />
           <div ref={bioRef} className="max-w-xl self-end text-lg leading-8 text-white/70 sm:text-xl sm:leading-9" style={{ opacity: 0 }}>
-            <p>I&apos;m Loui Naquines, a full-stack developer who builds dependable digital experiences from the first concept through production. I create responsive websites, business platforms, and mobile applications that are designed to feel clear, fast, and useful on every screen.</p>
-            <p className="mt-7">I connect frontend interfaces with backend services, APIs, databases, authentication, third-party integrations, and deployment into one practical workflow. Whether I&apos;m shaping a web product, delivering a mobile app, or improving an existing system, I focus on maintainable code, reliable performance, and software that can grow with the people using it.</p>
+            <div className="grid">
+              {/* Keep the original bio's responsive height so the contact link and neighboring content stay in place. */}
+              <div aria-hidden="true" className="invisible col-start-1 row-start-1 select-none">
+                <p>I&apos;m Loui Naquines, a full-stack developer who builds dependable digital experiences from the first concept through production. I create responsive websites, business platforms, and mobile applications that are designed to feel clear, fast, and useful on every screen.</p>
+                <p className="mt-7">I connect frontend interfaces with backend services, APIs, databases, authentication, third-party integrations, and deployment into one practical workflow. Whether I&apos;m shaping a web product, delivering a mobile app, or improving an existing system, I focus on maintainable code, reliable performance, and software that can grow with the people using it.</p>
+              </div>
+              <div className="col-start-1 row-start-1 self-end">
+                <p>I’m Loui Naquines, a full-stack developer who builds websites, business platforms, and mobile apps from concept to production. I design responsive interfaces that feel clear and fast on any screen.</p>
+                <p className="mt-7">I connect those interfaces to the APIs, databases, and services that keep them running. I focus on reliable performance and maintainable code so the software can grow with the people who use it.</p>
+              </div>
+            </div>
             <Link href="#contact" className="mt-8 inline-flex items-center gap-4 border-b border-white/50 pb-2 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:border-white">Let&apos;s work together <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
